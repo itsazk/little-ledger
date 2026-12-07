@@ -1,6 +1,6 @@
 # Little Ledger setup
 
-Little Ledger is a static PWA. Its app shell can be hosted free on Cloudflare Pages. Expenses are stored on the device and can sync to a visible JSON file in your Google Drive. The Drive file is named **Little Ledger expenses.json**.
+Little Ledger is a static PWA hosted free on GitHub Pages. Expenses are stored on the device and can sync to a visible JSON file in your Google Drive. The Drive file is named **Little Ledger expenses.json**.
 
 ## 1. Publish the app on GitHub Pages for free
 
@@ -33,6 +33,7 @@ New expenses sync to Drive while the app is open and connected. The app also kee
 ## Notes
 
 - The app defaults to INR; change currency in **Settings**.
+- In **Settings**, rename or remove categories, add categories, add comma-separated subcategories, and edit payment method names. Changes sync with your Drive backup when connected.
 - Google OAuth consent configuration may show a testing/unverified warning because this is your personal app. You can proceed with your own test account.
 - Keep the CSV export as an additional backup if the records are important to you.
 - The Google client ID is public configuration and is safe to keep in the app. The app never stores your Google password or access token in local storage.
