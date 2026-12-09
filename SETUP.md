@@ -28,7 +28,9 @@ The app requests `drive.file`, which is limited to files created by or explicitl
 
 Open the same published address on your Mac, iPhone, and Android. Connect Drive on each device. On iPhone, use Safari's **Share → Add to Home Screen**. On Android, use Chrome's **⋮ → Install app** or **Add to Home screen**. On Mac, use your browser's install option if available, or bookmark the page.
 
-New expenses sync to Drive while the app is open and connected. The app also keeps a local copy on each device and continues to work offline. After opening it on a new device, connect Drive to load the latest saved data. Reconnect after the browser session expires.
+New expenses sync to Drive while the app is open and connected. The app also keeps a local copy on each device and continues to work offline. After opening it on a new device, connect Drive to load the latest saved data. Google access tokens expire periodically; tap **Reconnect Drive** when asked. The app requests the already approved access without forcing the consent screen each time. Your approval is remembered by Google in that browser, but each device/browser may need to connect once.
+
+The app has separate **Overview**, **Expenses**, and **Breakdown** screens. Expenses can be searched and filtered by month, category, and payment method. Open any expense and choose **Edit** to change its details.
 
 ## Notes
 

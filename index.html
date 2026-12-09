@@ -7,13 +7,13 @@
   <meta name="description" content="A private monthly expense tracker with Google Drive backup.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <title>Little Ledger</title>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Little Ledger home"><span class="brand-mark">L</span><span>little ledger</span></a>
-    <button id="driveButton" class="drive-button" type="button"><span class="drive-dot"></span><span id="driveLabel">Connect Drive</span></button>
+    <div class="topbar-actions"><button id="settingsButton" class="subtle-button settings-button" type="button">Settings</button><button id="driveButton" class="drive-button" type="button"><span class="drive-dot"></span><span id="driveLabel">Connect Drive</span></button></div>
   </header>
 
   <main class="shell">
@@ -23,12 +23,17 @@
       <p class="subtle" id="monthHint">A clear view of where your money goes.</p>
     </section>
 
-    <section class="summary-grid" aria-label="Monthly totals">
-      <article class="summary-card primary"><span class="summary-label">Spent this month</span><strong id="spentTotal">₹0</strong><span class="summary-foot" id="transactionCount">0 expenses</span></article>
-      <article class="summary-card"><span class="summary-label">Monthly budget</span><strong id="budgetTotal">Not set</strong><button id="budgetButton" class="text-button">Set budget</button></article>
-    </section>
+    <nav class="view-tabs" aria-label="Main sections">
+      <button class="view-tab active" type="button" data-view="overview" aria-current="page">Overview</button>
+      <button class="view-tab" type="button" data-view="expenses">Expenses</button>
+      <button class="view-tab" type="button" data-view="breakdown">Breakdown</button>
+    </nav>
 
-    <section class="content-grid">
+    <section id="view-overview" class="app-view" data-app-view="overview">
+      <section class="summary-grid" aria-label="Monthly totals">
+        <article class="summary-card primary"><span class="summary-label">Spent this month</span><strong id="spentTotal">₹0</strong><span class="summary-foot" id="transactionCount">0 expenses</span></article>
+        <article class="summary-card"><span class="summary-label">Monthly budget</span><strong id="budgetTotal">Not set</strong><button id="budgetButton" class="text-button">Set budget</button></article>
+      </section>
       <section class="panel add-panel">
         <div class="panel-heading"><div><p class="eyebrow">QUICK ENTRY</p><h2>Add an expense</h2></div><span class="sparkle">✳</span></div>
         <form id="expenseForm">
@@ -40,19 +45,30 @@
           <button class="primary-button" type="submit"><span>＋</span> Add expense</button>
         </form>
       </section>
-
-      <section class="panel category-panel"><div class="panel-heading"><div><p class="eyebrow">BREAKDOWN</p><h2>By category</h2></div><span class="panel-count" id="categoryCount">0 categories</span></div><div id="categoryList" class="category-list"><div class="empty-inline">Your category breakdown will show here.</div></div></section>
     </section>
 
-    <section class="panel transactions-panel"><div class="panel-heading transactions-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Recent expenses</h2></div><div class="list-actions"><button id="exportButton" class="subtle-button">Export CSV</button><button id="settingsButton" class="subtle-button">Settings</button></div></div><div id="transactionList" class="transaction-list"></div></section>
+    <section id="view-expenses" class="app-view" data-app-view="expenses" hidden>
+      <section class="panel transactions-panel">
+        <div class="panel-heading transactions-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Expenses</h2></div><button id="exportButton" class="subtle-button">Export CSV</button></div>
+        <div class="record-filters"><label class="field"><span class="field-label">Search</span><input id="recordSearch" type="search" placeholder="Description, category, method"></label><label class="field"><span class="field-label">Month</span><select id="recordMonthFilter"></select></label><label class="field"><span class="field-label">Category</span><select id="recordCategoryFilter"></select></label><label class="field"><span class="field-label">Payment</span><select id="recordMethodFilter"></select></label></div>
+        <p id="recordCount" class="record-count" aria-live="polite"></p>
+        <div id="transactionList" class="transaction-list"></div>
+      </section>
+    </section>
+
+    <section id="view-breakdown" class="app-view" data-app-view="breakdown" hidden>
+      <section class="panel category-panel"><div class="panel-heading"><div><p class="eyebrow">THIS MONTH</p><h2>By category</h2></div><span class="panel-count" id="categoryCount">0 categories</span></div><div id="categoryList" class="category-list"><div class="empty-inline">Your category breakdown will show here.</div></div></section>
+    </section>
+
     <p class="privacy-note"><span>✦</span> Your expenses stay on this device and in the Google Drive file you choose. <button id="backupButton" class="inline-link">Back up now</button></p>
     <footer>Made for your money, not your bank. <span id="syncStatus">Saved on this device</span></footer>
   </main>
 
   <dialog id="settingsDialog" class="dialog settings-dialog"><form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form><p class="eyebrow">PREFERENCES</p><h2>Make it yours</h2><label class="field"><span class="field-label">Currency</span><select id="currencySelect"><option value="INR">Indian rupee (₹ INR)</option><option value="USD">US dollar ($ USD)</option><option value="EUR">Euro (€ EUR)</option><option value="GBP">Pound sterling (£ GBP)</option><option value="CAD">Canadian dollar ($ CAD)</option><option value="AUD">Australian dollar ($ AUD)</option><option value="SGD">Singapore dollar ($ SGD)</option><option value="AED">UAE dirham (AED)</option></select></label><section class="settings-section"><div class="settings-title"><h3>Categories</h3><button id="addCategory" class="subtle-button" type="button">＋ Add</button></div><p class="help-text">Add a category name and optional comma separated subcategories.</p><div id="categoryEditor"></div></section><section class="settings-section"><div class="settings-title"><h3>Payment methods</h3><button id="addMethod" class="subtle-button" type="button">＋ Add</button></div><div id="methodEditor"></div></section><label class="field"><span class="field-label">Google OAuth client ID</span><input id="clientIdInput" type="text" placeholder="Paste your Google client ID"></label><p class="help-text">To enable Drive sync, create a Google OAuth web client and add your hosted app address under Authorized JavaScript origins. The setup guide explains each step.</p><div class="dialog-actions"><a class="inline-link" href="SETUP.md" target="_blank">Open setup guide ↗</a><button id="saveSettings" class="primary-button" type="button">Save settings</button></div></dialog>
   <dialog id="budgetDialog" class="dialog compact"><form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form><p class="eyebrow">MONTHLY PLAN</p><h2>Set your budget</h2><label class="field"><span class="field-label">Monthly budget</span><div class="amount-wrap"><span id="budgetCurrencySymbol">₹</span><input id="budgetInput" type="number" min="0" step="0.01" placeholder="0.00"></div></label><div class="dialog-actions"><button id="saveBudget" class="primary-button" type="button">Save budget</button></div></dialog>
+  <dialog id="editExpenseDialog" class="dialog compact edit-expense-dialog"><form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form><p class="eyebrow">YOUR RECORDS</p><h2>Edit expense</h2><form id="editExpenseForm"><label class="field"><span class="field-label">Amount</span><div class="amount-wrap"><span id="editCurrencySymbol">₹</span><input id="editAmount" type="number" min="0.01" step="0.01" required></div></label><label class="field"><span class="field-label">Description</span><input id="editDescription" type="text" maxlength="80" required></label><div class="field-row"><label class="field"><span class="field-label">Category</span><select id="editCategory"></select></label><label class="field" id="editSubcategoryField" hidden><span class="field-label">Subcategory</span><select id="editSubcategory"></select></label></div><div class="field-row"><label class="field"><span class="field-label">Date</span><input id="editDate" type="date" required></label><label class="field"><span class="field-label">Payment method</span><select id="editMethod"></select></label></div><div class="dialog-actions"><button class="subtle-button" type="button" id="cancelEdit">Cancel</button><button class="primary-button" type="submit">Save changes</button></div></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>
