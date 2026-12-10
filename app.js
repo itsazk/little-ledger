@@ -142,3 +142,5 @@ const backupControls=document.createElement('div');backupControls.style.cssText=
   $id('settingsButton').addEventListener('click',budgetEditor);$id('saveSettings').addEventListener('click',()=>{const budgets={};document.querySelectorAll('[data-cat-budget]').forEach(input=>{const c=state.categories[Number(input.dataset.catBudget)],n=Number(input.value);if(c&&n>0)budgets[c.name]=n});state.categoryBudgets=budgets;state.updatedAt=Date.now()},{capture:true});document.addEventListener('click',e=>{if(e.target.closest('#addCategory'))setTimeout(budgetEditor,0)});
   $id('monthPicker').addEventListener('change',refresh);new MutationObserver(refresh).observe($id('categoryList'),{childList:true});refresh();
 })();
+// Recurring bill controls removed; keep existing saved expense data untouched.
+(()=>{const list=document.getElementById('recurringList');if(list){const panel=list.closest('.panel');if(panel)panel.hidden=true}for(const dialog of document.querySelectorAll('dialog'))if(dialog.querySelector('h2')?.textContent==='Add recurring expense')dialog.remove()})();
