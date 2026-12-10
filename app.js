@@ -103,7 +103,18 @@ $('budgetButton').addEventListener('click',()=>{$('budgetInput').value=state.bud
 $('monthPickerButton').addEventListener('click',()=>{$('monthPicker').value=selectedMonth();$('monthPicker').showPicker?.();$('monthPicker').click()});$('monthPicker').addEventListener('change',render);
 $('exportButton').addEventListener('click',()=>{const rows=[['Date','Description','Category','Payment method','Amount',`Currency (${state.currency})`],...state.transactions.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.description,t.category,t.method,t.amount,state.currency])];const csv=rows.map(row=>row.map(value=>`"${String(value??'').replaceAll('"','""')}"`).join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.download='little-ledger-expenses.csv';link.click();URL.revokeObjectURL(link.href);});
 populateCategories();populateMethods();renderCategoryEditor();renderMethodEditor();$('date').value=new Date().toISOString().slice(0,10);$('monthPicker').value=new Date().toISOString().slice(0,7);render();initializeDriveClient();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+  let workerUpdatePending=false;
+  const reloadWhenSafe=()=>{
+    if(!workerUpdatePending)return;
+    const form=$('expenseForm'),hasDraft=Boolean(form.elements.amount.value||form.elements.description.value);
+    if(!hasDraft&&!document.querySelector('dialog[open]'))location.reload();
+  };
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{workerUpdatePending=true;reloadWhenSafe()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){reloadWhenSafe();navigator.serviceWorker.getRegistration().then(registration=>registration?.update()).catch(()=>{})}});
+  window.addEventListener('focus',()=>navigator.serviceWorker.getRegistration().then(registration=>registration?.update()).catch(()=>{}));
+  navigator.serviceWorker.register('./sw.js').then(registration=>registration.update()).catch(()=>{});
+}
 
 // Spending trends and category budgets.
 (()=>{
