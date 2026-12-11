@@ -17,3 +17,15 @@
 .brand-mark svg{width:27px;height:27px}
 :root{--blue-focus:#c8d9f4}
 .amount-wrap:focus-within,input:focus,select:focus{outline-color:#c8d9f4}
+
+.report-category-group{border-top:1px solid var(--line);padding:15px 0 4px}
+.report-category-group:first-child{border-top:0;padding-top:4px}
+.report-category-heading,.report-subcategory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.report-category-heading{font-size:14px;font-weight:750;color:var(--dark);padding:2px 0 5px}
+.report-category-title{display:flex;align-items:center;gap:9px;min-width:0}
+.report-category-heading>strong,.report-subcategory-heading>strong{white-space:nowrap;font-size:12px}
+.report-category-direct,.report-subcategory-group{margin-left:20px}
+.report-subcategory-group{padding-top:5px}
+.report-subcategory-heading{font-size:11px;font-weight:700;color:var(--muted);padding:5px 0 0 10px}
+.report-category-direct .transaction-row:first-child,.report-subcategory-group .transaction-row:first-of-type{border-top-color:transparent}
+@media(max-width:760px){.report-category-direct,.report-subcategory-group{margin-left:8px}.report-category-heading{font-size:13px}.report-subcategory-heading{padding-left:8px}}
