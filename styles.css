@@ -29,3 +29,10 @@
 .report-subcategory-heading{font-size:11px;font-weight:700;color:var(--muted);padding:5px 0 0 10px}
 .report-category-direct .transaction-row:first-child,.report-subcategory-group .transaction-row:first-of-type{border-top-color:transparent}
 @media(max-width:760px){.report-category-direct,.report-subcategory-group{margin-left:8px}.report-category-heading{font-size:13px}.report-subcategory-heading{padding-left:8px}}
+
+/* Keep each category budget amount readable in the settings editor. */
+.category-budget-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,220px);align-items:center;gap:14px;margin-top:8px;padding:8px 0;border-bottom:1px solid #f0f2ed}
+.category-budget-row .category-name{min-width:0;overflow-wrap:anywhere}
+.category-budget-row input{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 12px;background:#fff;color:#344238;font:14px 'DM Sans';font-variant-numeric:tabular-nums}
+.category-budget-row input::placeholder{color:#9aa4b3;font-size:12px}
+@media(max-width:480px){.category-budget-row{grid-template-columns:minmax(0,1fr) minmax(125px,42%);gap:9px}.category-budget-row input{padding:0 9px;font-size:13px}}
